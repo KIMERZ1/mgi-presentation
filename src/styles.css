@@ -1,0 +1,119 @@
+/* 치수는 인스타그램 PC 웹을 1920×1022 화면에서 측정한 값이다. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #fff; }
+body { color: rgb(12, 16, 20); font: 14px/18px -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+body:has(.viewer) { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+/* 발표용 큰 커서. 크기는 data.js의 settings.cursorSize */
+*, *::before, *::after { cursor: var(--big-cursor, auto) !important; }
+ul { list-style: none; }
+
+.avatar { display: block; border-radius: 50%; object-fit: cover; flex: none; }
+.avatar-initial { display: grid; place-items: center; background: #dbdfe4; color: #262b30; font-weight: 700; line-height: 1; }
+
+/* 사이드바 */
+.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 10; overflow: hidden; }
+.nav-logo { position: absolute; top: 24px; left: 12px; width: 48px; height: 56px; display: grid; place-items: center; }
+.nav-main { position: absolute; top: calc(50% - 228px); left: 12px; }
+.nav-bottom { position: absolute; bottom: 24px; left: 12px; }
+.nav-item { display: flex; align-items: center; height: 56px; }
+.nav-row { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 12px; border-radius: 8px; }
+.nav-icon { display: grid; place-items: center; width: 24px; height: 24px; flex: none; }
+.nav-label { font-size: 16px; white-space: nowrap; }
+.is-active .nav-label { font-weight: 700; }
+@media (max-height: 640px) { .nav-bottom { display: none; } .nav-main { top: 88px; zoom: 0.85; } }
+
+/* 그리드 */
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; width: 100%; }
+.tile { position: relative; aspect-ratio: 283 / 378; overflow: hidden; background: rgb(243, 245, 247); }
+.tile img, .tile video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tile-badge { position: absolute; top: 14px; right: 14px; }
+
+.page { width: min(1420px, calc(100% - 176px)); margin: 0 auto; min-height: 100vh; }
+
+/* 탐색 */
+.search-bar { display: flex; align-items: center; gap: 12px; width: min(796px, 100%); height: 40px; margin: 0 auto; padding: 0 16px; border-radius: 25px; background: rgb(243, 245, 247); color: #6a717a; font-size: 16px; }
+.explore { padding-top: 24px; }
+.explore .grid { margin-top: 24px; }
+
+/* 프로필 */
+.profile { min-height: 100vh; }
+.profile-first { height: 100vh; height: 100dvh; overflow: hidden; }
+.profile-hero { margin: 0 auto; padding-top: 20px; }
+.profile-grid { margin: 0 auto; }
+.profile-top { display: flex; gap: 28px; min-height: 164px; }
+.profile-photo { margin-top: 7px; height: 150px; border-radius: 50%; box-shadow: 0 0 0 1px #dbdfe4; }
+.profile-info { padding-top: 17px; min-width: 0; }
+.profile-info h1 { font-size: 24px; line-height: 30px; }
+.profile-info p { margin-top: 5px; }
+.profile-info .profile-stats { display: flex; gap: 16px; margin-top: 12px; }
+.profile-stats b { font-weight: 600; }
+.profile-info .profile-bio { margin-top: 20px; white-space: pre-line; }
+.profile-actions { display: flex; gap: 8px; margin-top: 24px; }
+.button { display: grid; place-items: center; flex: 1; height: 44px; border-radius: 12px; background: rgb(240, 242, 245); font-weight: 600; }
+/* 팔로우 버튼: 폭과 색은 인스타에서 측정한 값. 팔로잉이 되면 넓어지고 메시지 버튼이 좁아진다. */
+.button.follow { position: relative; flex: 0 0 306px; background: rgb(74, 93, 249); color: #fff; }
+.button.follow.is-hovered, .button.follow:hover, .button.follow.is-pressed { background: rgb(65, 80, 247); }
+.button.follow.is-pressed, .button.follow:active { transform: scale(0.98); }
+.button.follow.is-loading .follow-label { visibility: hidden; }
+.button.follow.is-following { flex-basis: 324px; background: rgb(240, 242, 245); color: rgb(12, 16, 20); }
+.button.follow.is-following.is-hovered, .button.follow.is-following:hover, .button.follow.is-following.is-pressed { background: rgb(231, 234, 238); }
+.follow-label { display: flex; align-items: center; gap: 6px; }
+.spinner { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; animation: spin 0.8s steps(12) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.button-icon { flex: 0 0 44px; }
+.highlights { display: flex; gap: 10px; margin-top: 47px; padding: 0 14px; overflow-x: auto; }
+.highlights li { display: flex; flex-direction: column; align-items: center; gap: 7px; flex: 0 0 87px; }
+.highlight-ring { display: grid; place-items: center; width: 87px; height: 87px; border: 3px solid #dbdfe4; border-radius: 50%; }
+.highlight-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
+.profile-tabs { display: flex; justify-content: center; gap: 134px; height: 45px; margin-top: 34px; border-bottom: 1px solid #dbdfe4; color: #8e959d; }
+.profile-tabs span { display: grid; place-items: center; width: 63px; }
+.profile-tabs .is-active { color: rgb(12, 16, 20); box-shadow: inset 0 -1px 0 currentColor; }
+
+/* 첫 화면(프로필)에서는 알약 모양 메시지 버튼을 숨긴다. */
+body:has(.profile) .messages { display: none; }
+.messages { position: fixed; right: 32px; bottom: 32px; z-index: 5; display: flex; align-items: center; gap: 12px; width: 251px; height: 56px; padding: 0 24px; border-radius: 44px; background: #fff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); font-weight: 600; font-size: 16px; }
+@media (max-width: 1500px) { .messages { display: none; } }
+
+/* 릴스 */
+.viewer { position: fixed; inset: 0; z-index: 20; background: rgb(12, 16, 20); color: rgb(245, 245, 245); }
+.viewer-scroll { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.reel { display: grid; place-items: center; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+/* %로 두면 영상의 원본 크기를 따라 커지므로 화면 높이를 기준으로 한다. */
+.reel-frame { position: relative; height: calc(100dvh - 32px); aspect-ratio: 555 / 990; min-height: 0; }
+.reel-glow { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(90px) saturate(1.4); pointer-events: none; }
+.reel-glow-wrap { position: absolute; inset: 0 -9px; box-shadow: 0 0 140px 30px rgba(120, 110, 160, 0.35); pointer-events: none; }
+.reel-video { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 5px; background: #000; cursor: pointer; }
+.reel-video video { width: 100%; height: 100%; object-fit: cover; }
+.reel-missing { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; }
+.reel-pulse { position: absolute; top: calc(50% - 36px); left: calc(50% - 36px); display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; pointer-events: none; }
+.reel-mute { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(38, 38, 38, 0.8); color: #fff; }
+
+.caption { position: absolute; right: calc(100% + 17px); bottom: 0; box-sizing: content-box; width: 273px; padding: 16px; overflow: hidden; cursor: pointer; overscroll-behavior: contain; }
+.caption.is-open { overflow-y: auto; scrollbar-width: none; }
+.caption-author { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.caption-author b { font-weight: 600; }
+.caption-follow { color: rgb(245, 245, 245); font-weight: 600; }
+.caption-follow::before { content: "·"; margin-right: 8px; }
+.caption-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.caption.is-open .caption-text { display: block; }
+.caption-title { font-weight: 600; }
+.caption-text ul { margin-top: 8px; }
+.caption-text li { position: relative; padding-left: 12px; }
+.caption-text li + li { margin-top: 6px; }
+.caption-text li::before { content: "•"; position: absolute; left: 0; }
+.caption-tags { margin-top: 18px; color: #a8a8a8; }
+.caption-more { display: block; color: #a8a8a8; }
+.side { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 700; }
+.side-pro { background: rgb(74, 93, 249); }
+.side-con { background: rgb(237, 73, 86); }
+
+.rail { position: absolute; left: calc(100% + 22px); bottom: 4px; display: flex; flex-direction: column; align-items: center; gap: 36px; width: 40px; }
+.rail-audio { display: grid; place-items: center; width: 26px; height: 26px; margin-top: -4px; border: 1px solid #a8a8a8; border-radius: 6px; overflow: hidden; }
+
+.viewer-close { position: absolute; top: 24px; right: 32px; display: grid; place-items: center; width: 40px; height: 40px; color: #fff; }
+.viewer-arrows { position: absolute; top: 50%; right: 24px; display: flex; flex-direction: column; gap: 16px; transform: translateY(-50%); }
+.viewer-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(33, 35, 40); color: #fff; }
+
+body:has(.cursor), body:has(.cursor) * { cursor: none !important; }
+.cursor { position: fixed; top: 0; left: 0; z-index: 50; pointer-events: none; }
