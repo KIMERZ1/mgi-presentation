@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { members, profile, reels } from '../data.js';
+import { videoEntries } from '../lib/feed.js';
 import { profileScale, PROFILE_WIDTH } from '../lib/profileScale.js';
 import Avatar from './Avatar.jsx';
 import FollowButton from './FollowButton.jsx';
@@ -27,7 +28,7 @@ export default function Profile({ following, pointed, onFollow, onOpen }) {
                 <h1>{profile.username}</h1>
                 <p>{profile.teamName}</p>
                 <p className="profile-stats">
-                  <span>게시물 <b>{reels.length}</b></span>
+                  <span>게시물 <b>{videoEntries(reels).length}</b></span>
                   <span>팀원 <b>{members.length}</b></span>
                 </p>
                 <p className="profile-bio">{profile.bio}</p>

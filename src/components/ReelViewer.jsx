@@ -1,7 +1,9 @@
 import { animate } from 'motion';
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { reels } from '../data.js';
+import { isAd } from '../lib/feed.js';
 import { createReelScroller } from '../lib/reelScroller.js';
+import AdReel from './AdReel.jsx';
 import { Close, Down, Up } from './Icons.jsx';
 import Reel from './Reel.jsx';
 
@@ -43,10 +45,13 @@ export default function ReelViewer({ index, captionOpen, muted, onMute, onShow, 
   return (
     <div className="viewer">
       <div className="viewer-scroll" ref={list} onScroll={handleScroll}>
-        {reels.map((reel, i) => (
-          <Reel key={reel.id} reel={reel} active={i === index} near={Math.abs(i - index) <= 1}
-            captionOpen={captionOpen} muted={muted} onMute={onMute}
-            onToggleCaption={onToggleCaption} />
+        {reels.map((reel, i) => (isAd(reel)
+          ? <AdReel key={reel.id} ad={reel} />
+          : (
+            <Reel key={reel.id} reel={reel} active={i === index} near={Math.abs(i - index) <= 1}
+              captionOpen={captionOpen} muted={muted} onMute={onMute}
+              onToggleCaption={onToggleCaption} />
+          )
         ))}
       </div>
       <button type="button" className="viewer-close" onClick={onClose} aria-label="닫기"><Close /></button>

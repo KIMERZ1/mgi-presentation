@@ -16,6 +16,7 @@ export const members = [
 
 // 릴스는 적은 순서대로 재생된다. 항목을 추가, 삭제, 이동하면 프로필·탐색·릴스에 모두 반영된다.
 // poster(썸네일 이미지)는 선택이며, 없으면 영상의 첫 장면을 쓴다.
+// type: 'ad'인 항목은 광고다. 그 순서에서 url의 QR 코드를 크게 보여 주며, 프로필과 탐색에는 보이지 않는다.
 export const reels = [
   {
     id: 'pro-1',
@@ -24,6 +25,13 @@ export const reels = [
     title: '찬성 주장 1의 제목',
     points: ['근거를 한 줄씩 적습니다', '근거는 몇 개든 추가할 수 있습니다'],
     tags: ['찬성', '근거'],
+  },
+  {
+    type: 'ad',
+    id: 'ad-pre',
+    title: '사전설문',
+    message: '카메라로 QR 코드를 찍어 참여해 주세요',
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdJUh9TVhRjqhLNIkgmMZ3WxUC5-Yp5kV01e3ozZtcTiwf7MA/viewform?usp=publish-editor',
   },
   {
     id: 'con-1',
@@ -48,6 +56,21 @@ export const reels = [
     title: '반대 주장 2의 제목',
     points: ['근거를 한 줄씩 적습니다'],
     tags: [],
+  },
+  {
+    id: 'pro-3',
+    side: '찬성',
+    video: 'videos/sample-5.mp4',
+    title: '찬성 주장 3의 제목',
+    points: ['근거를 한 줄씩 적습니다'],
+    tags: [],
+  },
+  {
+    type: 'ad',
+    id: 'ad-post',
+    title: '사후설문',
+    message: '카메라로 QR 코드를 찍어 참여해 주세요',
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSeNcTh03idX3ipDzG_IwrbASTsvidkSmzAdHaJxj4dOOwGxsQ/viewform?usp=publish-editor',
   },
 ];
 

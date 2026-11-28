@@ -3,8 +3,12 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { profile, members, reels } from './data.js';
+import { isAd } from './lib/feed.js';
 
 const inPublic = (path) => existsSync(join(import.meta.dirname, '..', 'public', path));
+
+const videos = reels.filter((reel) => !isAd(reel));
+const ads = reels.filter(isAd);
 
 describe('data.js', () => {
   test('조 이름이 있다', () => {
@@ -17,20 +21,25 @@ describe('data.js', () => {
   });
 
   test('릴스의 side는 "찬성" 또는 "반대"다', () => {
-    const wrong = reels.filter((reel) => !['찬성', '반대'].includes(reel.side));
+    const wrong = videos.filter((reel) => !['찬성', '반대'].includes(reel.side));
     expect(wrong.map((reel) => reel.id)).toEqual([]);
   });
 
   test('릴스마다 제목과 근거가 있다', () => {
-    const empty = reels.filter((reel) => !reel.title?.trim() || !reel.points?.length);
+    const empty = videos.filter((reel) => !reel.title?.trim() || !reel.points?.length);
     expect(empty.map((reel) => reel.id)).toEqual([]);
+  });
+
+  test('광고마다 제목, 안내 문구, https 링크가 있다', () => {
+    const broken = ads.filter((ad) => !ad.title?.trim() || !ad.message?.trim() || !ad.url?.startsWith('https://'));
+    expect(broken.map((ad) => ad.id)).toEqual([]);
   });
 
   test('적어 둔 영상과 이미지 파일이 public/에 있다', () => {
     const files = [
       profile.image,
       ...members.map((member) => member.image),
-      ...reels.flatMap((reel) => [reel.video, reel.poster]),
+      ...videos.flatMap((reel) => [reel.video, reel.poster]),
     ].filter(Boolean);
     expect(files.filter((file) => !inPublic(file))).toEqual([]);
   });

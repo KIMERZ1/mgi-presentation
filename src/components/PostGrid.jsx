@@ -1,12 +1,13 @@
 import { reels } from '../data.js';
 import { asset } from '../lib/asset.js';
+import { videoEntries } from '../lib/feed.js';
 import { Badge } from './Icons.jsx';
 
 export default function PostGrid({ onOpen }) {
   return (
     <div className="grid">
-      {reels.map((reel, index) => (
-        <button type="button" className="tile" key={reel.id} data-target={`tile-${index}`}
+      {videoEntries(reels).map(({ reel, index }, position) => (
+        <button type="button" className="tile" key={reel.id} data-target={`tile-${position}`}
           onClick={() => onOpen(index)} aria-label={`${reel.side}: ${reel.title}`}>
           {reel.poster
             ? <img src={asset(reel.poster)} alt="" />

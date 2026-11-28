@@ -81,6 +81,14 @@ body:has(.profile) .messages { display: none; }
 .reel { display: grid; place-items: center; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
 /* %로 두면 영상의 원본 크기를 따라 커지므로 화면 높이를 기준으로 한다. */
 .reel-frame { position: relative; height: calc(100dvh - 32px); aspect-ratio: 555 / 990; min-height: 0; }
+/* 광고: 객석에서 찍을 수 있도록 QR을 화면 높이(좁으면 폭)에 맞춰 최대한 키운다. */
+.ad-card { --qr: min(calc(100dvh - 272px), calc(100vw - 280px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; box-sizing: border-box; width: calc(var(--qr) + 48px); height: calc(100dvh - 32px); border-radius: 5px; background: #000; }
+.ad-author { display: flex; align-items: center; gap: 12px; align-self: stretch; padding: 0 24px; font-size: 16px; line-height: 20px; }
+.ad-author b { display: block; font-weight: 600; }
+.ad-author span.ad-label { display: block; color: rgb(168, 168, 168); }
+.ad-card h2 { font-size: 40px; line-height: 48px; }
+.ad-qr { width: var(--qr); height: var(--qr); border-radius: 12px; background: #fff; }
+.ad-card p { font-size: 24px; line-height: 32px; }
 .reel-glow { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(90px) saturate(1.4); pointer-events: none; }
 .reel-glow-wrap { position: absolute; inset: 0 -9px; box-shadow: 0 0 140px 30px rgba(120, 110, 160, 0.35); pointer-events: none; }
 .reel-video { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 5px; background: #000; cursor: pointer; }

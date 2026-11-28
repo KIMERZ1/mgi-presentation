@@ -16,11 +16,11 @@ document.documentElement.style.setProperty('--big-cursor', bigCursor(settings.cu
 
 function reducer(state, action) {
   switch (action.type) {
-    case 'next': return next(state, count);
-    case 'prev': return prev(state);
+    case 'next': return next(state, reels);
+    case 'prev': return prev(state, reels);
     case 'open': return openReel(state, action.index, count);
     case 'show': return showReel(state, action.index, count);
-    case 'caption': return toggleCaption(state);
+    case 'caption': return toggleCaption(state, reels);
     case 'follow': return toggleFollow(state);
     case 'go': return goTo(state, action.screen);
     case 'reset': return initialState;
