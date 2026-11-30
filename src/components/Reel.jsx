@@ -8,7 +8,7 @@ import Avatar from './Avatar.jsx';
 import Caption from './Caption.jsx';
 import { Comment, Heart, More, Muted, Pause, Play, Repost, Save, Send, Sound } from './Icons.jsx';
 
-export default function Reel({ reel, active, near, captionOpen, muted, onMute, onToggleCaption }) {
+export default function Reel({ reel, active, near, captionOpen, captionPage, muted, onMute, onToggleCaption }) {
   const video = useRef(null);
   const glow = useRef(null);
   const [play, dispatch] = useReducer(playback, idle);
@@ -68,7 +68,7 @@ export default function Reel({ reel, active, near, captionOpen, muted, onMute, o
             {muted ? <Muted /> : <Sound />}
           </button>
         </div>
-        <Caption reel={reel} open={active && captionOpen} onToggle={onToggleCaption} />
+        <Caption reel={reel} open={active && captionOpen} page={captionPage} onToggle={onToggleCaption} />
         <div className="rail" aria-hidden="true">
           <Heart /><Comment /><Repost /><Send /><Save /><More />
           <span className="rail-audio"><Avatar name={profile.teamName} image={profile.image} size={24} /></span>

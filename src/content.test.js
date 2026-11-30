@@ -30,9 +30,19 @@ describe('data.js', () => {
     expect(ids).toEqual([...new Set(ids)]);
   });
 
-  test('side를 적었다면 "찬성" 또는 "반대"다', () => {
-    const wrong = videos.filter((reel) => reel.side && !['찬성', '반대'].includes(reel.side));
-    expect(wrong.map((reel) => reel.id)).toEqual([]);
+  test('쟁점마다 찬성, 반대 순서의 캡션이 있다', () => {
+    const issues = videos.filter((reel) => reel.id.startsWith('issue-'));
+    expect(issues.map((reel) => reel.sides?.map((side) => side.side))).toEqual(
+      issues.map(() => ['찬성', '반대']),
+    );
+  });
+
+  test('캡션의 발표자는 같은 편의 팀원이고, 근거가 하나 이상 있다', () => {
+    const broken = videos.flatMap((reel) => reel.sides ?? []).filter((side) => (
+      !members.some((member) => member.name === side.speaker && member.side === side.side)
+      || !side.points?.length || side.points.some((point) => !point.trim())
+    ));
+    expect(broken).toEqual([]);
   });
 
   test('릴스마다 제목이 있다', () => {

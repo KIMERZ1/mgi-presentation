@@ -8,7 +8,7 @@ import { Close, Down, Up } from './Icons.jsx';
 import Reel from './Reel.jsx';
 
 export default function ReelViewer({
-  index, captionOpen, muted, pointed, onMute, onShow, onToggleCaption, onClose,
+  index, captionOpen, captionPage, muted, pointed, onMute, onShow, onToggleCaption, onClose,
 }) {
   const list = useRef(null);
   const scroller = useRef(null);
@@ -51,7 +51,7 @@ export default function ReelViewer({
           ? <AdReel key={reel.id} ad={reel} />
           : (
             <Reel key={reel.id} reel={reel} active={i === index} near={Math.abs(i - index) <= 1}
-              captionOpen={captionOpen} muted={muted} onMute={onMute}
+              captionOpen={captionOpen} captionPage={captionPage} muted={muted} onMute={onMute}
               onToggleCaption={onToggleCaption} />
           )
         ))}

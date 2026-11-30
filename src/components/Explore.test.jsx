@@ -10,12 +10,12 @@ const render = (searching) =>
 describe('탐색의 검색기록', () => {
   test('검색창을 누르기 전에는 보이지 않는다', () => {
     expect(render(false)).toContain('data-target="search-bar"');
-    expect(render(false)).not.toContain('최근 검색 항목');
+    expect(render(false)).not.toContain('<b>참고문헌</b>');
   });
 
   test('검색창을 누르면 참고문헌이 적은 순서대로 보인다', () => {
     const html = render(true);
-    expect(html).toContain('최근 검색 항목');
+    expect(html).toContain('<b>참고문헌</b>');
     const places = references.map((item) => html.indexOf(item.title));
     expect(places.every((place) => place >= 0)).toBe(true);
     expect(places).toEqual([...places].sort((a, b) => a - b));

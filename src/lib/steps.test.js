@@ -2,12 +2,18 @@ import { describe, expect, test } from 'vitest';
 import { initialState, next, prev, openReel, showReel, toggleCaption, toggleFollow, goTo } from './steps.js';
 
 // 따로 적지 않으면 발표 흐름상 이미 팔로우한 상태다.
-const at = (screen, index = 0, captionOpen = false, following = true) => ({ screen, index, captionOpen, following });
+const at = (screen, index = 0, captionOpen = false, following = true, page = 0) => (
+  { screen, index, captionOpen, page, following }
+);
 const unfollowed = at('profile', 0, false, false);
 const video = { id: 'v' };
 const ad = { id: 'a', type: 'ad' };
 const videos = (count) => Array.from({ length: count }, () => video);
 const withAds = [video, ad, video, ad]; // 첫 영상 뒤와 맨 끝에 광고
+const debate = { id: 'd', sides: [{ side: '찬성' }, { side: '반대' }] }; // 캡션이 두 쪽
+const debates = [debate, debate];
+// 릴스의 캡션 page쪽이 열린 상태
+const open = (index, page) => at('reels', index, true, true, page);
 
 describe('next: 버튼 하나로 발표를 진행', () => {
   test('시작은 팔로우하기 전의 프로필이다', () => {
@@ -99,13 +105,39 @@ describe('전체 발표 순서', () => {
     ))).toEqual(['profile', 'profile', '0', '0 캡션', '1', '2', '2 캡션', '3', 'explore', 'search']);
   });
 
-  test.each([['영상만', videos(2)], ['광고 포함', withAds]])('%s: prev는 next가 지나온 길을 거꾸로 간다', (_, feed) => {
+  test.each([['영상만', videos(2)], ['광고 포함', withAds], ['찬반 캡션', [debate, ad, video, debate]]])('%s: prev는 next가 지나온 길을 거꾸로 간다', (_, feed) => {
     const path = walk(feed);
     let state = path.at(-1);
     for (let i = path.length - 2; i >= 0; i -= 1) {
       state = prev(state, feed);
       expect(state).toEqual(path[i]);
     }
+  });
+});
+
+describe('찬반 캡션: 한 쪽씩 넘긴다', () => {
+  test('영상 → 찬성 → 반대 → 다음 영상', () => {
+    expect(next(at('reels', 0), debates)).toEqual(open(0, 0));
+    expect(next(open(0, 0), debates)).toEqual(open(0, 1));
+    expect(next(open(0, 1), debates)).toEqual(at('reels', 1));
+  });
+
+  test('뒤로 가면 반대 → 찬성 → 영상 → 이전 영상의 반대', () => {
+    expect(prev(open(1, 1), debates)).toEqual(open(1, 0));
+    expect(prev(open(1, 0), debates)).toEqual(at('reels', 1));
+    expect(prev(at('reels', 1), debates)).toEqual(open(0, 1));
+    expect(prev(at('explore'), debates)).toEqual(open(1, 1));
+  });
+
+  test('캡션을 누르거나 C를 누르면 찬성 → 반대 → 닫힘', () => {
+    expect(toggleCaption(at('reels', 0), debates)).toEqual(open(0, 0));
+    expect(toggleCaption(open(0, 0), debates)).toEqual(open(0, 1));
+    expect(toggleCaption(open(0, 1), debates)).toEqual(at('reels', 0));
+  });
+
+  test('다른 릴스로 넘기면 첫 쪽부터 다시 시작한다', () => {
+    expect(showReel(open(0, 1), 1, 2)).toEqual(at('reels', 1));
+    expect(goTo(open(0, 1), 'explore')).toEqual(at('explore'));
   });
 });
 

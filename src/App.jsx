@@ -32,7 +32,7 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [muted, setMuted] = useState(settings.startMuted);
   const { cursor, hover, pointed, click, cancel } = useVirtualCursor();
-  const { screen, index, captionOpen, following } = state;
+  const { screen, index, captionOpen, page, following } = state;
 
   const go = useCallback((name) => dispatch({ type: 'go', screen: name }), []);
   const open = useCallback((i) => dispatch({ type: 'open', index: i }), []);
@@ -90,7 +90,8 @@ export default function App() {
             onSearch={() => go(screen === 'search' ? 'explore' : 'search')} />}
       <div className="messages" aria-hidden="true"><Send /><span>메시지</span></div>
       {screen === 'reels' && (
-        <ReelViewer index={index} captionOpen={captionOpen} muted={muted} pointed={pointed} onMute={setMuted} onShow={show}
+        <ReelViewer index={index} captionOpen={captionOpen} captionPage={page} muted={muted} pointed={pointed}
+          onMute={setMuted} onShow={show}
           onToggleCaption={() => dispatch({ type: 'caption' })} onClose={() => go('explore')} />
       )}
       {cursor && <Cursor {...cursor} />}

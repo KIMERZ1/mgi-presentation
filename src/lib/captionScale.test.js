@@ -16,6 +16,17 @@ describe('captionScale', () => {
     expect(507 * scale).toBeLessThanOrEqual(height - 32 + 0.001);
   });
 
+  test('내용이 길면 펼친 높이가 화면에 들어오도록 줄인다', () => {
+    const scale = captionScale(1920, 1080, { openHeight: 700 });
+    expect(scale).toBeLessThan(1.8);
+    expect(700 * scale).toBeCloseTo(1048);
+  });
+
+  test('캡션이 넓으면 영상 왼쪽의 빈 폭 안에 들어오도록 줄인다', () => {
+    const scale = captionScale(1920, 1080, { width: 420 });
+    expect(420 * scale + 17 + 16).toBeCloseTo(room(1920, 1080));
+  });
+
   test('좁은 화면에서도 원래보다 작아지지는 않는다', () => {
     expect(captionScale(800, 600)).toBe(1);
   });

@@ -1,44 +1,65 @@
 import { motion } from 'motion/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile } from '../data.js';
 import { captionScale } from '../lib/captionScale.js';
 import { captionExpand, CAPTION_CLOSED_HEIGHT, CAPTION_OPEN_HEIGHT } from '../lib/igMotion.js';
 import { useViewport } from '../lib/useViewport.js';
 import Avatar from './Avatar.jsx';
 
-export default function Caption({ reel, open, onToggle }) {
+const PADDING = 32; // .caption의 위아래 여백
+const SIDES_BOX_WIDTH = 376; // .caption.has-sides의 폭 344 + 좌우 여백
+
+export default function Caption({ reel, open, page = 0, onToggle }) {
   const box = useRef(null);
-  const scale = useViewport(captionScale);
+  const content = useRef(null);
+  const [contentHeight, setContentHeight] = useState(0);
+  const side = reel.sides?.[open ? page : 0];
+
+  // 찬반 캡션은 길어서, 펼친 내용의 높이를 재고 스크롤 없이 다 보이도록 맞춘다.
+  useLayoutEffect(() => {
+    if (open && reel.sides) setContentHeight(content.current.offsetHeight);
+  }, [open, page, reel]);
+
+  const openHeight = open && reel.sides ? Math.max(CAPTION_OPEN_HEIGHT, contentHeight) : CAPTION_OPEN_HEIGHT;
+  const scale = useViewport((width, height) => captionScale(width, height, reel.sides
+    ? { width: SIDES_BOX_WIDTH, openHeight: openHeight + PADDING }
+    : undefined));
+
   useEffect(() => {
-    if (!open && box.current) box.current.scrollTop = 0;
-  }, [open]);
+    if (box.current) box.current.scrollTop = 0;
+  }, [open, page]);
 
   return (
     // 오른쪽 아래(영상 쪽)를 고정한 채 키운다.
-    <motion.div ref={box} className={`caption${open ? ' is-open' : ''}`} initial={false}
-      style={{ scale, originX: 1, originY: 1 }}
-      animate={{ maxHeight: open ? CAPTION_OPEN_HEIGHT : CAPTION_CLOSED_HEIGHT }} transition={captionExpand}
+    <motion.div ref={box} className={`caption${open ? ' is-open' : ''}${reel.sides ? ' has-sides' : ''}`}
+      initial={false} style={{ originX: 1, originY: 1 }}
+      animate={{ scale, maxHeight: open ? openHeight : CAPTION_CLOSED_HEIGHT }} transition={captionExpand}
       onClick={onToggle} role="button" aria-expanded={open}>
-      <div className="caption-author">
-        <Avatar name={profile.teamName} image={profile.image} size={32} />
-        <b>{profile.username}</b>
-        <span className="caption-follow">팔로잉</span>
-      </div>
-      <div className="caption-text">
-        <p className="caption-title">
-          {reel.side && (
-            <span className={`side ${reel.side === '찬성' ? 'side-pro' : 'side-con'}`}>{reel.side}</span>
+      <div ref={content} className="caption-content">
+        <div className="caption-author">
+          <Avatar name={profile.teamName} image={profile.image} size={32} />
+          <b>{profile.username}</b>
+          <span className="caption-follow">팔로잉</span>
+        </div>
+        <div className="caption-text">
+          <p className="caption-title">{reel.title}</p>
+          {side && (
+            <>
+              <p className="caption-side">
+                <span className={`side ${side.side === '찬성' ? 'side-pro' : 'side-con'}`}>{side.side}</span>
+                <b>{side.speaker}</b>
+              </p>
+              <ol>
+                {side.points.map((point, index) => <li key={index}>{point}</li>)}
+              </ol>
+              {side.tags?.length > 0 && (
+                <p className="caption-tags">{side.tags.map((tag) => <span key={tag}>#{tag}</span>)}</p>
+              )}
+            </>
           )}
-          {reel.title}
-        </p>
-        {reel.points?.length > 0 && (
-          <ul>
-            {reel.points.map((point, index) => <li key={index}>{point}</li>)}
-          </ul>
-        )}
-        {reel.tags?.length > 0 && <p className="caption-tags">{reel.tags.map((tag) => `#${tag}`).join(' ')}</p>}
+        </div>
+        {!open && <span className="caption-more">… 더 보기</span>}
       </div>
-      {!open && <span className="caption-more">… 더 보기</span>}
     </motion.div>
   );
 }
