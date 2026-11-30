@@ -21,12 +21,16 @@ export default function Caption({ reel, open, onToggle }) {
       </div>
       <div className="caption-text">
         <p className="caption-title">
-          <span className={`side ${reel.side === '찬성' ? 'side-pro' : 'side-con'}`}>{reel.side}</span>
+          {reel.side && (
+            <span className={`side ${reel.side === '찬성' ? 'side-pro' : 'side-con'}`}>{reel.side}</span>
+          )}
           {reel.title}
         </p>
-        <ul>
-          {reel.points.map((point, index) => <li key={index}>{point}</li>)}
-        </ul>
+        {reel.points?.length > 0 && (
+          <ul>
+            {reel.points.map((point, index) => <li key={index}>{point}</li>)}
+          </ul>
+        )}
         {reel.tags?.length > 0 && <p className="caption-tags">{reel.tags.map((tag) => `#${tag}`).join(' ')}</p>}
       </div>
       {!open && <span className="caption-more">… 더 보기</span>}

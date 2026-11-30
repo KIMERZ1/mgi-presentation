@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { profile, members, reels } from './data.js';
+import { profile, members, reels, references } from './data.js';
 import { isAd } from './lib/feed.js';
 
 const inPublic = (path) => existsSync(join(import.meta.dirname, '..', 'public', path));
@@ -20,19 +20,25 @@ describe('data.js', () => {
     expect(ids).toEqual([...new Set(ids)]);
   });
 
-  test('릴스의 side는 "찬성" 또는 "반대"다', () => {
-    const wrong = videos.filter((reel) => !['찬성', '반대'].includes(reel.side));
+  test('side를 적었다면 "찬성" 또는 "반대"다', () => {
+    const wrong = videos.filter((reel) => reel.side && !['찬성', '반대'].includes(reel.side));
     expect(wrong.map((reel) => reel.id)).toEqual([]);
   });
 
-  test('릴스마다 제목과 근거가 있다', () => {
-    const empty = videos.filter((reel) => !reel.title?.trim() || !reel.points?.length);
+  test('릴스마다 제목이 있다', () => {
+    const empty = videos.filter((reel) => !reel.title?.trim());
     expect(empty.map((reel) => reel.id)).toEqual([]);
   });
 
   test('광고마다 제목, 안내 문구, https 링크가 있다', () => {
     const broken = ads.filter((ad) => !ad.title?.trim() || !ad.message?.trim() || !ad.url?.startsWith('https://'));
     expect(broken.map((ad) => ad.id)).toEqual([]);
+  });
+
+  test('참고문헌마다 제목이 있고, 링크를 적었다면 http 주소다', () => {
+    const broken = references.filter((item) => !item.title?.trim() || (item.url && !/^https?:\/\//.test(item.url)));
+    expect(references.length).toBeGreaterThan(0);
+    expect(broken).toEqual([]);
   });
 
   test('적어 둔 영상과 이미지 파일이 public/에 있다', () => {

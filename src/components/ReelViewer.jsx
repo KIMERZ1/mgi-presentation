@@ -7,7 +7,9 @@ import AdReel from './AdReel.jsx';
 import { Close, Down, Up } from './Icons.jsx';
 import Reel from './Reel.jsx';
 
-export default function ReelViewer({ index, captionOpen, muted, onMute, onShow, onToggleCaption, onClose }) {
+export default function ReelViewer({
+  index, captionOpen, muted, pointed, onMute, onShow, onToggleCaption, onClose,
+}) {
   const list = useRef(null);
   const scroller = useRef(null);
   const shown = useRef(null); // 지금 스크롤 위치가 가리키는 릴스
@@ -54,7 +56,8 @@ export default function ReelViewer({ index, captionOpen, muted, onMute, onShow, 
           )
         ))}
       </div>
-      <button type="button" className="viewer-close" onClick={onClose} aria-label="닫기"><Close /></button>
+      <button type="button" className={`viewer-close${pointed?.id === 'viewer-close' ? ' is-pointed' : ''}`}
+        data-target="viewer-close" onClick={onClose} aria-label="닫기"><Close /></button>
       <div className="viewer-arrows">
         <button type="button" onClick={() => onShow(index - 1)} aria-label="이전 릴스"
           style={{ visibility: index === 0 ? 'hidden' : 'visible' }}><Up /></button>

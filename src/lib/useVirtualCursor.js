@@ -82,6 +82,7 @@ export function useVirtualCursor() {
     if (leave) {
       last.current = null;
       setCursor(null);
+      setHover(null);
       setPointed(null);
     }
   }, [finish]);

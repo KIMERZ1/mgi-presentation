@@ -28,6 +28,7 @@ export default function Sidebar({ screen, forced, onHome, onExplore, onReels }) 
   const [over, setOver] = useState(false);
   const expanded = over || forced !== null;
   const shared = { expanded, forced };
+  const searching = screen === 'explore' || screen === 'search';
   return (
     <motion.nav className="sidebar" style={{ width: expanded ? 238 : 72 }} initial={false}
       animate={{ backgroundColor: expanded ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }}
@@ -38,8 +39,8 @@ export default function Sidebar({ screen, forced, onHome, onExplore, onReels }) 
         <Item {...shared} id="home" label="홈" icon={<Home />} onClick={onHome} />
         <Item {...shared} id="reels" label="릴스" icon={<Reels />} onClick={onReels} />
         <Item {...shared} id="messages" label="메시지" icon={<Send />} />
-        <Item {...shared} id="search" label="검색" active={screen === 'explore'}
-          icon={<Search active={screen === 'explore'} />} onClick={onExplore} />
+        <Item {...shared} id="search" label="검색" active={searching} icon={<Search active={searching} />}
+          onClick={onExplore} />
         <Item {...shared} id="notifications" label="알림" icon={<Heart />} />
         <Item {...shared} id="create" label="만들기" icon={<Plus />} />
         <Item {...shared} id="profile" label="프로필" active={screen === 'profile'}

@@ -15,16 +15,16 @@ export const members = [
 ];
 
 // 릴스는 적은 순서대로 재생된다. 항목을 추가, 삭제, 이동하면 프로필·탐색·릴스에 모두 반영된다.
+// 캡션에는 title과 points(주장·근거를 한 줄씩), tags가 보인다. side: '찬성' | '반대'를 적으면 제목 앞에 표시한다.
 // poster(썸네일 이미지)는 선택이며, 없으면 영상의 첫 장면을 쓴다.
 // type: 'ad'인 항목은 광고다. 그 순서에서 url의 QR 코드를 크게 보여 주며, 프로필과 탐색에는 보이지 않는다.
 export const reels = [
   {
-    id: 'pro-1',
-    side: '찬성',
-    video: 'videos/sample-1.mp4',
-    title: '찬성 주장 1의 제목',
-    points: ['근거를 한 줄씩 적습니다', '근거는 몇 개든 추가할 수 있습니다'],
-    tags: ['찬성', '근거'],
+    id: 'intro',
+    video: 'videos/1-intro.mp4',
+    title: '인트로',
+    points: [],
+    tags: [],
   },
   {
     type: 'ad',
@@ -34,35 +34,31 @@ export const reels = [
     url: 'https://docs.google.com/forms/d/e/1FAIpQLSdJUh9TVhRjqhLNIkgmMZ3WxUC5-Yp5kV01e3ozZtcTiwf7MA/viewform?usp=publish-editor',
   },
   {
-    id: 'con-1',
-    side: '반대',
-    video: 'videos/sample-2.mp4',
-    title: '반대 주장 1의 제목',
-    points: ['근거를 한 줄씩 적습니다', '긴 설명은 캡션 안에서 스크롤됩니다'],
-    tags: ['반대'],
-  },
-  {
-    id: 'pro-2',
-    side: '찬성',
-    video: 'videos/sample-3.mp4',
-    title: '찬성 주장 2의 제목',
-    points: ['근거를 한 줄씩 적습니다'],
+    id: 'issue-1',
+    video: 'videos/2-issue-1.mp4',
+    title: '쟁점 1',
+    points: [],
     tags: [],
   },
   {
-    id: 'con-2',
-    side: '반대',
-    video: 'videos/sample-4.mp4',
-    title: '반대 주장 2의 제목',
-    points: ['근거를 한 줄씩 적습니다'],
+    id: 'issue-2',
+    video: 'videos/3-issue-2.mp4',
+    title: '쟁점 2',
+    points: [],
     tags: [],
   },
   {
-    id: 'pro-3',
-    side: '찬성',
-    video: 'videos/sample-5.mp4',
-    title: '찬성 주장 3의 제목',
-    points: ['근거를 한 줄씩 적습니다'],
+    id: 'issue-3',
+    video: 'videos/4-issue-3.mp4',
+    title: '쟁점 3',
+    points: [],
+    tags: [],
+  },
+  {
+    id: 'ending',
+    video: 'videos/5-ending.mp4',
+    title: '엔딩',
+    points: [],
     tags: [],
   },
   {
@@ -72,6 +68,14 @@ export const reels = [
     message: '카메라로 QR 코드를 찍어 참여해 주세요',
     url: 'https://docs.google.com/forms/d/e/1FAIpQLSeNcTh03idX3ipDzG_IwrbASTsvidkSmzAdHaJxj4dOOwGxsQ/viewform?usp=publish-editor',
   },
+];
+
+// 참고문헌. 발표 마지막에 검색창을 누르면 "최근 검색 항목"처럼 보여 준다. 적은 순서대로 보인다.
+// title: 자료 제목, source: 저자·발행처·연도, url: 선택(적으면 눌러서 새 창으로 연다)
+export const references = [
+  { title: '참고문헌 1의 제목', source: '저자 · 발행처 · 발행 연도', url: '' },
+  { title: '참고문헌 2의 제목', source: '저자 · 발행처 · 발행 연도', url: '' },
+  { title: '참고문헌 3의 제목', source: '저자 · 발행처 · 발행 연도', url: '' },
 ];
 
 export const settings = {
