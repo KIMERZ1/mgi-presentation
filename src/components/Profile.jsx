@@ -1,20 +1,15 @@
-import { useSyncExternalStore } from 'react';
 import { members, profile, reels } from '../data.js';
 import { videoEntries } from '../lib/feed.js';
 import { profileScale, PROFILE_WIDTH } from '../lib/profileScale.js';
+import { useViewport } from '../lib/useViewport.js';
 import Avatar from './Avatar.jsx';
 import FollowButton from './FollowButton.jsx';
+import Highlight from './Highlight.jsx';
 import { Grid, Plus, Reels, Repost, Tagged } from './Icons.jsx';
 import PostGrid from './PostGrid.jsx';
 
-const subscribe = (onChange) => {
-  window.addEventListener('resize', onChange);
-  return () => window.removeEventListener('resize', onChange);
-};
-const readScale = () => profileScale(window.innerWidth, window.innerHeight);
-
 export default function Profile({ following, pointed, onFollow, onOpen }) {
-  const scale = useSyncExternalStore(subscribe, readScale);
+  const scale = useViewport(profileScale);
 
   return (
     <main className="profile">
@@ -26,7 +21,7 @@ export default function Profile({ following, pointed, onFollow, onOpen }) {
               <div className="profile-photo"><Avatar name={profile.teamName} image={profile.image} size={150} /></div>
               <div className="profile-info">
                 <h1>{profile.username}</h1>
-                <p>{profile.teamName}</p>
+                <p className="profile-name">{profile.teamName}</p>
                 <p className="profile-stats">
                   <span>게시물 <b>{videoEntries(reels).length}</b></span>
                   <span>팀원 <b>{members.length}</b></span>
@@ -41,12 +36,7 @@ export default function Profile({ following, pointed, onFollow, onOpen }) {
               <span className="button button-icon"><Plus /></span>
             </div>
             <ul className="highlights">
-              {members.map((member, index) => (
-                <li key={`${member.name}-${index}`}>
-                  <span className="highlight-ring"><Avatar name={member.name} image={member.image} size={77} /></span>
-                  <span className="highlight-name">{member.name}</span>
-                </li>
-              ))}
+              {members.map((member, index) => <Highlight key={`${member.name}-${index}`} member={member} />)}
             </ul>
           </header>
           <div className="profile-tabs" aria-hidden="true">

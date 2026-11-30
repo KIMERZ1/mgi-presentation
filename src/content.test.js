@@ -15,6 +15,16 @@ describe('data.js', () => {
     expect(profile.teamName.trim()).not.toBe('');
   });
 
+  test('프로필 소개는 한 줄이다', () => {
+    expect(profile.bio).not.toContain('\n');
+  });
+
+  test('팀원마다 이름이 있고, side를 적었다면 "찬성" 또는 "반대"다', () => {
+    const broken = members.filter((member) => !member.name?.trim()
+      || (member.side && !['찬성', '반대'].includes(member.side)));
+    expect(broken).toEqual([]);
+  });
+
   test('릴스 id가 겹치지 않는다', () => {
     const ids = reels.map((reel) => reel.id);
     expect(ids).toEqual([...new Set(ids)]);

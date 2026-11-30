@@ -33,12 +33,12 @@ describe('qrModules', () => {
 
 describe('발표 구성', () => {
   test('영상은 인트로, 쟁점 1~3, 엔딩 순서다', () => {
-    expect(reels.filter((reel) => !isAd(reel)).map((reel) => [reel.title, reel.video])).toEqual([
-      ['인트로', 'videos/1-intro.mp4'],
-      ['쟁점 1', 'videos/2-issue-1.mp4'],
-      ['쟁점 2', 'videos/3-issue-2.mp4'],
-      ['쟁점 3', 'videos/4-issue-3.mp4'],
-      ['엔딩', 'videos/5-ending.mp4'],
+    expect(reels.filter((reel) => !isAd(reel)).map((reel) => reel.video)).toEqual([
+      'videos/1-intro.mp4',
+      'videos/2-issue-1.mp4',
+      'videos/3-issue-2.mp4',
+      'videos/4-issue-3.mp4',
+      'videos/5-ending.mp4',
     ]);
   });
 

@@ -2,16 +2,21 @@
 // 영상과 이미지 경로는 public/ 폴더 기준이다. (예: 'videos/a.mp4' → public/videos/a.mp4)
 
 export const profile = {
-  username: 'team_name', // 프로필 맨 위의 계정 이름
-  teamName: '조 이름',
-  bio: '주제: 여기에 토론 주제를 적습니다\n찬성과 반대의 주장을 릴스로 살펴봅니다',
-  image: '', // 비우면 조 이름 첫 글자를 보여 준다
+  username: 'JONG_GANG_HA_GO_SIP_JO', // 프로필 맨 위의 계정 이름
+  teamName: '문기인 1조',
+  bio: '유전자 조작 치료는 인간의 고유성을 훼손하는가?', // 한 줄. 길면 끝이 …으로 잘린다
+  image: 'images/profile.jpg', // 비우면 조 이름 첫 글자를 보여 준다
 };
 
 // 팀원은 프로필의 하이라이트 원으로 보인다. 인원은 자유롭게 늘리고 줄인다.
+// side: '찬성' | '반대'를 적으면 원 안에 파랑·빨강으로 보여 준다. image(사진)를 적으면 사진이 우선이다.
 export const members = [
-  { name: '팀원 1', image: '' },
-  { name: '팀원 2', image: '' },
+  { name: '양한얼', side: '찬성' },
+  { name: '차승효', side: '찬성' },
+  { name: '현다연', side: '찬성' },
+  { name: '김지우', side: '반대' },
+  { name: '이규림', side: '반대' },
+  { name: '조성권', side: '반대' },
 ];
 
 // 릴스는 적은 순서대로 재생된다. 항목을 추가, 삭제, 이동하면 프로필·탐색·릴스에 모두 반영된다.
@@ -22,7 +27,7 @@ export const reels = [
   {
     id: 'intro',
     video: 'videos/1-intro.mp4',
-    title: '인트로',
+    title: '유전자 조작 치료는 인간의 고유성을 훼손하는가?',
     points: [],
     tags: [],
   },
