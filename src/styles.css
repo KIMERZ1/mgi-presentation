@@ -128,11 +128,12 @@ body:has(.profile) .messages { display: none; }
 .caption-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .caption.is-open .caption-text { display: block; }
 .caption-title { font-weight: 600; }
-/* 찬반 캡션: 근거가 길어 폭을 조금 넓힌다. 폭을 바꾸면 Caption.jsx의 SIDES_BOX_WIDTH도 바꾼다. */
-.caption.has-sides { width: 344px; }
+/* 본문·찬반 캡션: 길어서 폭을 조금 넓힌다. 폭을 바꾸면 Caption.jsx의 LONG_BOX_WIDTH도 바꾼다. */
+.caption.is-long { width: 344px; }
+.caption-body p { margin-top: 10px; }
 .caption-side { margin-top: 10px; }
 /* 접힌 상태에는 제목만 둔다. */
-.caption.has-sides:not(.is-open) .caption-text > :not(.caption-title) { display: none; }
+.caption.is-long:not(.is-open) .caption-text > :not(.caption-title) { display: none; }
 .caption-text ol { margin-top: 8px; counter-reset: point; }
 .caption-text li { position: relative; padding-left: 16px; white-space: pre-line; counter-increment: point; }
 .caption-text li + li { margin-top: 8px; }

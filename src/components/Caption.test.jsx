@@ -36,10 +36,18 @@ describe('Caption', () => {
     expect(render(debate, { open: false, page: 1 })).toContain('찬성 근거');
   });
 
-  test('sides가 없으면 제목만 보여 준다', () => {
+  test('body를 적으면 문단과 태그를 보여 준다', () => {
+    const html = render({ title: '소개', body: ['첫 문단', '둘째 문단'], tags: ['태그'] });
+    expect(html).toContain('<p>첫 문단</p><p>둘째 문단</p>');
+    expect(html).toContain('#태그');
+    expect(html).toContain('is-long');
+  });
+
+  test('sides와 body가 없으면 제목만 보여 준다', () => {
     const html = render({ title: '인트로' });
     expect(html).toContain('인트로');
     expect(html).not.toContain('class="side');
     expect(html).not.toContain('<ol');
+    expect(html).not.toContain('is-long');
   });
 });
